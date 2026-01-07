@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pipecat-camb-tts"
+version = "0.1.0"
+description = "Camb.ai MARS-8 TTS integration for Pipecat"
+readme = "README.md"
+license = {text = "BSD-2-Clause"}
+authors = [
+    {name = "Camb.ai", email = "neil.ruaro@camb.ai"}
+]
+maintainers = [
+    {name = "Neil Ruaro", email = "neil.ruaro@camb.ai"}
+]
+keywords = ["pipecat", "tts", "text-to-speech", "camb", "camb.ai", "mars-8", "voice", "ai"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: BSD License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "pipecat-ai>=0.0.47",
+    "aiohttp>=3.9.0",
+    "pydantic>=2.0.0",
+    "loguru>=0.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-aiohttp>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://camb.ai"
+Repository = "https://github.com/camb-ai/pipecat-camb-tts"
+Documentation = "https://github.com/camb-ai/pipecat-camb-tts#readme"
+Issues = "https://github.com/camb-ai/pipecat-camb-tts/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["py.typed"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
